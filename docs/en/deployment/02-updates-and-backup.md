@@ -47,7 +47,7 @@ FREEAPI_DB_BACKUP_URL=https://<project-ref>.supabase.co/functions/v1/db-backup
 FREEAPI_DB_BACKUP_TOKEN=<long-random-shared-token>
 # Optional. If omitted, the backup uses ENCRYPTION_KEY.
 FREEAPI_DB_BACKUP_KEY=<64-hex-character-key>
-FREEAPI_DB_BACKUP_INTERVAL_MS=300000
+FREEAPI_DB_BACKUP_INTERVAL_MS=86400000
 ```
 
 ### Supabase Storage backup bridge
@@ -87,7 +87,7 @@ The application protocol is authenticated `GET` to download and `PUT` with an `a
    | `FREEAPI_DB_BACKUP_TOKEN` | The same long random value set as the Edge Function secret |
    | `ENCRYPTION_KEY` | Keep the exact existing 64-character hexadecimal key; do not rotate it for backup setup |
    | `FREEAPI_DB_BACKUP_KEY` | Optional, exactly 64 hexadecimal characters. Omit to use `ENCRYPTION_KEY`; if configured, retain it separately and permanently |
-   | `FREEAPI_DB_BACKUP_INTERVAL_MS` | `300000` (five minutes) |
+   | `FREEAPI_DB_BACKUP_INTERVAL_MS` | `86400000` (24 hours) |
 
 `FREEAPI_DB_BACKUP_KEY` protects the backup envelope using AES-256-GCM and does not replace or change `ENCRYPTION_KEY`. Losing the selected backup key means the encrypted backup cannot be restored. Keep the existing `ENCRYPTION_KEY` too: database rows containing provider credentials remain encrypted with it.
 
@@ -99,7 +99,7 @@ On every boot, FreeLLMAPI checks for the local database first. Only if the file 
 2. To test restoration, first wait for an upload and confirm the Render logs show `[db-backup] uploaded`. Verify that the private bucket contains `freellmapi.db.backup` in Supabase Storage.
 3. Trigger a Render redeploy or start a fresh instance with its ephemeral local data directory empty. Do **not** delete a database containing data you still need; this test deliberately relies on an empty instance.
 4. Confirm Render logs show `[db-backup] restored ...` before `Database initialized ...`. The server should then complete initialization and become healthy.
-5. Sign in with the existing dashboard account and verify provider credentials, API keys, and settings. Check the Supabase object's updated timestamp after the next five-minute backup run.
+5. Sign in with the existing dashboard account and verify provider credentials, API keys, and settings. Check the Supabase object's updated timestamp after the next scheduled backup run (24 hours by default).
 
 If the database exists locally, the restore is intentionally skipped. For a manual recovery test, use a fresh Render instance/database path rather than deleting the only local copy. If the remote backup is missing, the log says so and the instance proceeds as a first boot; if retrieval, decryption, or SQLite validation fails, startup fails without installing the invalid payload. An empty local DB file or orphaned WAL/SHM sidecars also stop startup rather than being mistaken for a fresh database.
 

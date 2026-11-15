@@ -8,7 +8,7 @@ import { defaultDbFactory, getDefaultDbPath } from '../db/index.js';
 import { restrictToOwner } from './file-permissions.js';
 
 const MAGIC = Buffer.from('FAPIBK1\0');
-const DEFAULT_INTERVAL_MS = 5 * 60 * 1000;
+const DEFAULT_INTERVAL_MS = 24 * 60 * 60 * 1000;
 const FETCH_TIMEOUT_MS = 30 * 1000;
 const PLACEHOLDER_KEY = 'replace-with-64-char-hex';
 const MAX_UPLOAD_ATTEMPTS = 3;

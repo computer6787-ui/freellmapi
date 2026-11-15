@@ -222,7 +222,7 @@ FREEAPI_DB_BACKUP_PATH=/app/server/data/freellmapi.db.backup
 FREEAPI_DB_BACKUP_URL=https://example.com/freellmapi.db.backup
 FREEAPI_DB_BACKUP_TOKEN=optional-bearer-token
 FREEAPI_DB_BACKUP_KEY=64-char-hex-backup-key
-FREEAPI_DB_BACKUP_INTERVAL_MS=300000
+FREEAPI_DB_BACKUP_INTERVAL_MS=86400000
 ```
 
 启动时如果数据库文件不存在，FreeLLMAPI 会先恢复备份，再执行迁移。服务运行期间，它会定期上传一份新的加密备份。如果没有设置 `FREEAPI_DB_BACKUP_KEY`，备份信封也会使用 `ENCRYPTION_KEY`。
